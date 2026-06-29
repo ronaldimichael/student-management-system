@@ -34,69 +34,103 @@
 //   },
 // };
 
-function mahasiswaManager() {
-  let studentManager = {
-    mahasiswa: [],
-
-    addStudent(name, email, major, semester) {
-      let siswa = {
-        studentID: Date.now() % 10000,
-        name: name,
-        email: email,
-        major: major,
-        semester: semester,
-      };
-      console.log("Student has Been Added");
-      this.mahasiswa.push(siswa);
-    },
-    findStudent(id) {
-      console.log(`Here is the Student with ID ${id}`);
-      return this.mahasiswa.find((s) => s.studentID === id);
-    },
-    viewStudent() {
-      this.mahasiswa.forEach((siswa) => {
-        return console.log(
-          `ID: ${siswa.studentID}\nName: ${siswa.name}\nEmail: ${siswa.email}\nMajor: ${siswa.major}\nSemester: ${siswa.semester}`,
-        );
-      });
-    },
-  };
-  return studentManager;
+class StudentsManager {
+  constructor(name, email, major, semester) {
+    this.name = name;
+    this.email = email;
+    this.major = major;
+    this.semester = semester;
+  }
+  studentList = [];
+  addStudent(name, email, major, semester) {
+    let students = {
+      name: name,
+      email: email,
+      major: major,
+      semester: semester,
+    };
+    console.log(`${name} has been Added`);
+    return this.studentList.push(students);
+  }
 }
-const mhs1 = mahasiswaManager();
-console.log(
-  mhs1.addStudent("Ronaldi Bang", "ronaldimikel@gmail.com", "Management", 7),
-);
-console.log(
-  mhs1.addStudent(
-    "Sabarudin Soge",
-    "sabarudinsoge@gmail.com",
-    "Engineering",
-    4,
-  ),
-);
-console.log(
-  mhs1.addStudent(
-    "Ronaldi Bang",
-    "ronaldimikel@gmail.com",
-    "Computer Science",
-    7,
-  ),
-);
+//   }
+//   findStudent(id) {
+//     console.log(`Here is the Student with ID ${id}`);
+//     return this.students.find((s) => this.students.studentID === id);
+//   }
+//   viewStudent() {
+//     this.students.forEach((siswa) => {
+//       return `ID: ${siswa.studentID}\nName: ${siswa.name}\nEmail: ${siswa.email}\nMajor: ${siswa.major}\nSemester: ${siswa.semester}`;
+//     });
+//   }
+// }
 
-console.log(
-  mhs1.addStudent("Armec Bernado", "armecbernado@gmail.com", "Management", 4),
-);
+const studentManager = new StudentsManager();
+// studentManager.addStudent("Ronaldi", "ronaldimikel@gmail.com", "Management", 7);
 
-console.log(
-  mhs1.addStudent(
-    "Bayu Sentosa",
-    "bayusentosa@gmail.com",
-    "System Information",
-    7,
-  ),
-);
+// function mahasiswaManager() {
+//   let studentManager = {
+//     mahasiswa: [],
 
-console.log(
-  mhs1.addStudent("Fauzan Arya", "fauzanarya@gmail.com", "Farmasi", 3),
-);
+//     addStudent(name, email, major, semester) {
+//       let siswa = {
+//         studentID: Date.now() % 10000,
+//         name: name,
+//         email: email,
+//         major: major,
+//         semester: semester,
+//       };
+//       console.log("Student has Been Added");
+//       this.mahasiswa.push(siswa);
+//     },
+//     findStudent(id) {
+//       console.log(`Here is the Student with ID ${id}`);
+//       return this.mahasiswa.find((s) => s.studentID === id);
+//     },
+//     viewStudent() {
+//       this.mahasiswa.forEach((siswa) => {
+//         return console.log(
+//           `ID: ${siswa.studentID}\nName: ${siswa.name}\nEmail: ${siswa.email}\nMajor: ${siswa.major}\nSemester: ${siswa.semester}`,
+//         );
+//       });
+//     },
+//   };
+//   return studentManager;
+// }
+// const mhs1 = mahasiswaManager();
+// console.log(
+//   mhs1.addStudent("Ronaldi Bang", "ronaldimikel@gmail.com", "Management", 7),
+// );
+// console.log(
+//   mhs1.addStudent(
+//     "Sabarudin Soge",
+//     "sabarudinsoge@gmail.com",
+//     "Engineering",
+//     4,
+//   ),
+// );
+// console.log(
+//   mhs1.addStudent(
+//     "Ronaldi Bang",
+//     "ronaldimikel@gmail.com",
+//     "Computer Science",
+//     7,
+//   ),
+// );
+
+// console.log(
+//   mhs1.addStudent("Armec Bernado", "armecbernado@gmail.com", "Management", 4),
+// );
+
+// console.log(
+//   mhs1.addStudent(
+//     "Bayu Sentosa",
+//     "bayusentosa@gmail.com",
+//     "System Information",
+//     7,
+//   ),
+// );
+
+// console.log(
+//   mhs1.addStudent("Fauzan Arya", "fauzanarya@gmail.com", "Farmasi", 3),
+// );
