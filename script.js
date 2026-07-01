@@ -1,3 +1,30 @@
+class StudentsManager {
+  constructor() {
+    this.studentList = [];
+  }
+  addStudent(name, email, major, semester) {
+    let student = {
+      name,
+      email,
+      major,
+      semester,
+      studentID: crypto.randomUUID(),
+    };
+    console.log(`${name} has been Added`);
+    this.studentList.push(student);
+  }
+
+  viewStudent() {
+    this.studentList.forEach((student, index) => {
+      return console.log(
+        `No.${index + 1}\nName: ${student.name}\nEmail: ${student.email}\nMajor: ${student.major}\nSemester: ${student.semester}\nID: ${student.studentID}`,
+      );
+    });
+  }
+}
+
+const manager = new StudentsManager();
+
 // 1. Object Literal
 // const studentManager = {
 //   students: [],
@@ -34,25 +61,6 @@
 //   },
 // };
 
-class StudentsManager {
-  constructor(name, email, major, semester) {
-    this.name = name;
-    this.email = email;
-    this.major = major;
-    this.semester = semester;
-  }
-  studentList = [];
-  addStudent(name, email, major, semester) {
-    let students = {
-      name: name,
-      email: email,
-      major: major,
-      semester: semester,
-    };
-    console.log(`${name} has been Added`);
-    return this.studentList.push(students);
-  }
-}
 //   }
 //   findStudent(id) {
 //     console.log(`Here is the Student with ID ${id}`);
@@ -65,7 +73,6 @@ class StudentsManager {
 //   }
 // }
 
-const studentManager = new StudentsManager();
 // studentManager.addStudent("Ronaldi", "ronaldimikel@gmail.com", "Management", 7);
 
 // function mahasiswaManager() {
