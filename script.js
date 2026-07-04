@@ -20,6 +20,9 @@ class StudentsManager {
       );
     });
   }
+  findStudent(id) {
+    return this.studentList.find((s) => s.studentID === id);
+  }
 }
 
 const manager = new StudentsManager();
